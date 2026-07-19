@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  passwordHash String?
+  googleId     String?      @unique
+  createdAt    DateTime     @default(now())
+  entries      DiaryEntry[]
+}
+
+model DiaryEntry {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // AI 분석 결과 — 별도 테이블이 아니라 DiaryEntry의 nullable 필드로 저장한다.
+  // 항목당 분석은 정확히 0개 또는 1개(재시도 시 덮어씀)이므로 조인 없이 단일 쿼리로 충분하다.
+  moodLabel       String?
+  aiSummary       String?
+  aiEncouragement String?
+  analysisStatus  String    @default("pending") // pending | done | failed
+  analyzedAt      DateTime?
+
+  @@index([userId, createdAt])
+}

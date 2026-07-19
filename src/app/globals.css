@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --dusk: #181d27;
+  --dusk-line: #333b4b;
+  --paper: #f7eede;
+  --ink: #2a2118;
+  --ember: #e08a3c;
+  --sage: #8fa98c;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-dusk: var(--dusk);
+  --color-dusk-line: var(--dusk-line);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ember: var(--ember);
+  --color-sage: var(--sage);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--dusk);
+  color: var(--paper);
+  font-family: var(--font-body);
+}
+
+/* 종이 카드 위에서만 본문 텍스트를 렌더링해 대비를 보장한다 (섹션 7 접근성 참고). */
+.paper-surface {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* 새 일기 카드: 포커스 시 카드 테두리에 앰버 글로우가 번진다 (motion 불필요, 이진 상태라 CSS로 충분). */
+.glow-on-focus {
+  transition: box-shadow 0.2s ease;
+}
+.glow-on-focus:focus-within {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ember) 35%, transparent);
+}
+
+::selection {
+  background: var(--ember);
+  color: var(--ink);
+}
+
+/* 뚜렷한 포커스 링 — 글로우 이펙트가 포커스 상태를 대체하지 않도록 별도 유지 */
+:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 2px;
 }
